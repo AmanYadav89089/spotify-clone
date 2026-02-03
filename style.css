@@ -1,0 +1,343 @@
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Ubuntu:wght@300;400;500;700&family=Varela+Round&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background-color: antiquewhite;
+    padding-bottom: 130px;
+}
+
+/* ---------- NAVBAR ---------- */
+nav{
+    font-family: 'Ubuntu', sans-serif;
+}
+
+nav ul{
+    display: flex;
+    align-items: center;
+    list-style: none;
+    height: 66px;
+    background-color: black;
+    color: white;
+}
+
+nav ul li{
+    padding: 0 12px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+nav ul li:hover{
+    color: #1db954;
+}
+
+.brand{
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.brand img,
+.brand svg{
+    width: 44px;
+    height: 44px;
+    margin-right: 8px;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container{
+    min-height: 70vh;
+    width: 93%;
+    margin: 23px auto;
+    padding: 34px;
+    border-radius: 32px;
+    display: flex;
+    background-color: black;
+    background-image: url('Bj.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    font-family: 'Varela Round', sans-serif;
+}
+
+/* ---------- SONG LIST ---------- */
+.songList{
+    flex: 1;
+    overflow: auto;
+}
+
+.songList h1{
+    margin: 40px 0 30px 0;
+    font-size: 2.5rem;
+}
+
+.songItemContainer{
+    margin-top: 30px;
+}
+
+.songItem{
+    height: 50px;
+    background-color: white;
+    color: black;
+    margin: 12px 0;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 34px;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.songItem:hover{
+    transform: scale(1.02);
+    background-color: #f0f0f0;
+}
+
+.songItem img,
+.songItem svg{
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.songsName{
+    flex: 1;
+    margin-left: 15px;
+    font-weight: 500;
+}
+
+.songListplay{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------- TIMESTAMP ---------- */
+.timestamp{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.timestamp i{
+    cursor: pointer;
+    font-size: 1.8rem !important;
+    transition: all 0.3s ease;
+}
+
+.timestamp i:hover{
+    color: #1db954;
+    transform: scale(1.15);
+}
+
+/* ---------- BOTTOM PLAYER ---------- */
+.bottom{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 130px;
+    background-color: #181818;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #282828;
+    z-index: 1000;
+}
+
+.playerControls{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    position: relative;
+}
+
+/* Progress Bar */
+#myProgressBar{
+    width: 90vw;
+    cursor: pointer;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #404040;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+#myProgressBar::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    background: #1db954;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#myProgressBar::-webkit-slider-thumb:hover{
+    background: #1ed760;
+    transform: scale(1.2);
+}
+
+/* ---------- PLAYER ICONS ---------- */
+.icons{
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 10px;
+}
+
+.icons i{
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+    display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    line-height: 1;
+}
+
+.icons i:hover{
+    color: #1db954;
+    transform: scale(1.15);
+}
+
+#previous, #next{
+    font-size: 2rem;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+#masterPlay{
+    font-size: 3rem;
+    min-width: 48px;
+    min-height: 48px;
+}
+
+/* ---------- SONG INFO ---------- */
+.songInfo{
+    position: absolute;
+    left: 20px;
+    bottom: 45px;
+    font-family: 'Varela Round', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-bars{
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+}
+
+.music-bars .bar{
+    width: 6px;
+    background: #1db954;
+    border-radius: 3px;
+    animation: music-bar 0.8s ease-in-out infinite;
+}
+
+.music-bars .bar:nth-child(1){
+    height: 15px;
+    animation-delay: 0.2s;
+}
+
+.music-bars .bar:nth-child(2){
+    height: 25px;
+    animation-delay: 0.4s;
+}
+
+.music-bars .bar:nth-child(3){
+    height: 20px;
+    animation-delay: 0.6s;
+}
+
+@keyframes music-bar {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(1.8);
+    }
+}
+
+.songInfo img{
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+}
+
+#mastersongName{
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ---------- SONG BANNER ---------- */
+.songBanner{
+    width: 430px;
+    height: 430px;
+    background: linear-gradient(135deg, #1db954, #1ed760);
+    border-radius: 32px;
+    margin-left: 30px;
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+@media (max-width: 768px) {
+    .container{
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .songBanner{
+        width: 100%;
+        height: 250px;
+        margin-left: 0;
+        margin-top: 20px;
+    }
+
+    .songList h1{
+        font-size: 1.5rem;
+    }
+
+    .songInfo{
+        position: static;
+        margin-top: 10px;
+        text-align: center;
+        justify-content: center;
+        width: 100%;
+        bottom: auto;
+        left: auto;
+    }
+
+    #myProgressBar{
+        width: 90vw;
+    }
+
+    .timestamp i{
+        font-size: 1.5rem !important;
+    }
+}
